@@ -40,15 +40,54 @@
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
         }
+
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom:10px;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .controls button {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .3);
+            transition: .2s;
+        }
+
+        .controls button:active {
+            transform: scale(.9);
+            background: #145A32;
+        }
     </style>
-
 </head>
-
 <body>
+
+
+
 
     <h1>🐍 Snake Game</h1>
     <div id="score">Score : 0</div>
+    <div class="controls">
+        <button onclick="changeDirection('UP')">⬆️</button>
 
+        <div class="row">
+            <button onclick="changeDirection('LEFT')">⬅️</button>
+            <button onclick="changeDirection('DOWN')">⬇️</button>
+            <button onclick="changeDirection('RIGHT')">➡️</button>
+        </div>
+    </div>
     <canvas id="game" width="400" height="400"></canvas>
 
     <script>
@@ -168,6 +207,22 @@
         }
 
         setInterval(draw, 120);
+
+        function changeDirection(dir) {
+
+            if (dir === "UP" && direction !== "DOWN")
+                direction = "UP";
+
+            if (dir === "DOWN" && direction !== "UP")
+                direction = "DOWN";
+
+            if (dir === "LEFT" && direction !== "RIGHT")
+                direction = "LEFT";
+
+            if (dir === "RIGHT" && direction !== "LEFT")
+                direction = "RIGHT";
+
+        }
 
     </script>
 
